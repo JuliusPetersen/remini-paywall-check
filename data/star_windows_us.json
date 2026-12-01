@@ -1,0 +1,52 @@
+{
+ "before": {
+  "n": 19401,
+  "mean": 4.4,
+  "se": 0.0092,
+  "shares_5_to_1": [
+   0.7794,
+   0.0608,
+   0.0344,
+   0.0309,
+   0.0945
+  ],
+  "counts_5_to_1": [
+   15122,
+   1179,
+   667,
+   600,
+   1833
+  ],
+  "span": "10 Apr to 2 Aug and 14 Aug to 17 Sep 2026",
+  "days": 148
+ },
+ "after": {
+  "n": 6304,
+  "mean": 4.394,
+  "se": 0.0162,
+  "shares_5_to_1": [
+   0.7809,
+   0.0576,
+   0.033,
+   0.0314,
+   0.0971
+  ],
+  "counts_5_to_1": [
+   4923,
+   363,
+   208,
+   198,
+   612
+  ],
+  "span": "1 Oct to 30 Nov 2026",
+  "days": 60
+ },
+ "mean_diff": -0.006,
+ "mean_diff_ci95": [
+  -0.043,
+  0.031
+ ],
+ "per_day_before": 131.1,
+ "per_day_after": 105.1,
+ "note": "Exact per-star counts from archived US App Store pages. Ratings Apple removes between snapshots lower the net count."
+}

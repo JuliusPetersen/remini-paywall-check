@@ -1,0 +1,143 @@
+:root {
+  color-scheme: light;
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --ink-2: #455163;
+  --muted: #5c6677;
+  --rule: #d3d9e1;
+  --star: #a86400;          /* text-safe amber for star glyphs and links */
+  --bar-before: #8794a6;
+  --bar-after: #d98200;
+  --series-1: #2a78d6;      /* forced payment */
+  --series-2: #eb6834;      /* ads */
+  --series-3: #1baf7a;      /* billing */
+  --focus: #2a78d6;
+  --err: #b3261e;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #11151b;
+    --surface: #19202a;
+    --ink: #e7ebf1;
+    --ink-2: #b4bdcb;
+    --muted: #8f9aab;
+    --rule: #2d3643;
+    --star: #f0b24a;
+    --bar-before: #7d8a9c;
+    --bar-after: #e89a1e;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --focus: #6aa8f0;
+    --err: #ff8a80;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11151b;
+  --surface: #19202a;
+  --ink: #e7ebf1;
+  --ink-2: #b4bdcb;
+  --muted: #8f9aab;
+  --rule: #2d3643;
+  --star: #f0b24a;
+  --bar-before: #7d8a9c;
+  --bar-after: #e89a1e;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --focus: #6aa8f0;
+  --err: #ff8a80;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+}
+a { color: var(--ink); text-decoration-color: var(--star); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 2.5px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.prose { max-width: 66ch; }
+
+header.top { padding: 40px 0 8px; }
+.kicker { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+h1 {
+  font: 600 clamp(30px, 5.2vw, 52px)/1.08 var(--serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+  max-width: 22ch;
+}
+.lede { font-size: 19px; color: var(--ink-2); margin: 0 0 8px; max-width: 60ch; }
+.byline { font-size: 14px; color: var(--muted); margin: 18px 0 0; }
+
+h2 {
+  font: 600 clamp(24px, 3.2vw, 32px)/1.2 var(--serif);
+  margin: 0 0 12px;
+  max-width: 30ch;
+}
+h3 { font: 600 18px/1.35 var(--sans); margin: 28px 0 6px; }
+section { padding: 44px 0 8px; border-top: 1px solid var(--rule); margin-top: 36px; }
+p { margin: 0 0 14px; }
+.note { font-size: 14px; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* hero: the App Store's own five bars, twice */
+.stars-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 30px 0 10px; background: var(--surface); padding: 22px; border-radius: 10px; }
+.stars-pair figure { margin: 0; }
+.stars-pair figcaption { font-weight: 600; margin-bottom: 10px; }
+.stars-pair .sub { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.bars { display: grid; grid-template-columns: max-content 1fr 3.4em; gap: 6px 10px; align-items: center; font-size: 15px; }
+.bars .lbl { color: var(--star); white-space: nowrap; font-size: 12px; letter-spacing: -1px; text-align: right; }
+.bars .track { height: 12px; background: color-mix(in srgb, var(--rule) 55%, transparent); border-radius: 0 4px 4px 0; position: relative; }
+.bars .fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.bars .val { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.before .fill { background: var(--bar-before); }
+.after .fill { background: var(--bar-after); }
+.mean { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
+.mean b { font: 600 26px/1 var(--serif); color: var(--ink); }
+
+/* charts */
+.chart { background: var(--surface); border-radius: 10px; padding: 18px 18px 10px; margin: 18px 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .axis { stroke: var(--rule); stroke-width: 1; }
+.chart text { fill: var(--muted); font: 12px var(--sans); }
+.chart .lab { fill: var(--ink-2); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin: 0 0 8px; padding: 0; list-style: none; }
+.legend li::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .12s; max-width: 260px; z-index: 5; }
+details.table { margin: 6px 0 4px; font-size: 14px; }
+details.table summary { cursor: pointer; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll-x { overflow-x: auto; }
+
+/* calculator */
+.calc { background: var(--surface); border-radius: 10px; padding: 20px; margin: 18px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.calc label { display: block; font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+.calc input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.calc .out p { margin: 0 0 12px; }
+.calc .big { font: 600 28px/1.1 var(--serif); display: block; }
+.calc .err { color: var(--err); font-size: 14px; min-height: 1em; }
+
+ol.steps { padding-left: 1.3em; }
+ol.steps li { margin-bottom: 10px; }
+footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); margin-top: 48px; }
+
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .stars-pair, .calc { grid-template-columns: 1fr; padding: 16px; }
+  header.top { padding-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,94 @@
+{
+ "countries": [
+  {
+   "cc": "br",
+   "name": "Brazil",
+   "before": "3 of 82",
+   "after": "19 of 54"
+  },
+  {
+   "cc": "us",
+   "name": "United States",
+   "before": "–",
+   "after": "19 of 60"
+  },
+  {
+   "cc": "tr",
+   "name": "Türkiye",
+   "before": "0 of 173",
+   "after": "14 of 58"
+  },
+  {
+   "cc": "id",
+   "name": "Indonesia",
+   "before": "–",
+   "after": "11 of 70"
+  },
+  {
+   "cc": "it",
+   "name": "Italy",
+   "before": "0 of 12",
+   "after": "9 of 13"
+  },
+  {
+   "cc": "jp",
+   "name": "Japan",
+   "before": "0 of 22",
+   "after": "8 of 18"
+  },
+  {
+   "cc": "ph",
+   "name": "Philippines",
+   "before": "1 of 83",
+   "after": "6 of 51"
+  },
+  {
+   "cc": "th",
+   "name": "Thailand",
+   "before": "–",
+   "after": "6 of 35"
+  },
+  {
+   "cc": "ar",
+   "name": "Argentina",
+   "before": "–",
+   "after": "5 of 5"
+  },
+  {
+   "cc": "ru",
+   "name": "Russia",
+   "before": "2 of 27",
+   "after": "4 of 7"
+  },
+  {
+   "cc": "vn",
+   "name": "Vietnam",
+   "before": "–",
+   "after": "4 of 61"
+  },
+  {
+   "cc": "in",
+   "name": "India",
+   "before": "1 of 102",
+   "after": "3 of 41"
+  },
+  {
+   "cc": "fr",
+   "name": "France",
+   "before": "0 of 11",
+   "after": "3 of 7"
+  },
+  {
+   "cc": "gb",
+   "name": "United Kingdom",
+   "before": "1 of 22",
+   "after": "3 of 13"
+  }
+ ],
+ "us_before": "3 of 89",
+ "us_after": "19 of 60",
+ "us_written_one": 26,
+ "close_n": 22,
+ "fp_since_sep": 178,
+ "n_snapshots": 121
+}
