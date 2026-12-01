@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Remini's paywall in reviews and stars</title>
 <meta name="description" content="What Remini's autumn 2026 switch to a hard paywall changed on the App Store, measured from public data, and the test that would show whether it pays.">
-<meta property="og:title" content="Remini's paywall shows up in reviews, not in stars">
+<meta property="og:title" content="Complaints about Remini's paywall nearly tripled while new US ratings stayed at 4.4">
 <meta property="og:description" content="{{og_description}}">
 <meta property="og:url" content="https://remini-paywall-check.bot-pulse.workers.dev/">
 <meta property="og:image" content="https://remini-paywall-check.bot-pulse.workers.dev/og.png">
@@ -20,8 +20,8 @@
 <body>
 <header class="top wrap">
   <p class="kicker">An independent product note on Remini, the photo app owned by Bending Spoons. Data as of {{as_of}}.</p>
-  <h1>Remini's paywall shows up in reviews, not in stars</h1>
-  <p class="lede">Since late September 2026, App Store reviews in many countries say Remini can no longer be used without a subscription. Among critical reviews, complaints about forced payment rose from <span data-fact="fp_before_pct">{{fp_before_pct}}</span>% in June to August to <span data-fact="fp_after_pct">{{fp_after_pct}}</span>% in October and November. The star mix of new US ratings did not move.</p>
+  <h1>Complaints about Remini's paywall nearly tripled while new US ratings stayed at 4.4</h1>
+  <p class="lede">Since September 2026, App Store reviews in many countries say Remini can no longer be used without a subscription. In the {{panel_storefronts}} storefronts with a full year of reviews, complaints about forced payment made up <span data-fact="fp_base_pct">{{fp_base_pct}}</span>% of critical reviews from July 2025 to April 2026 and <span data-fact="fp_after_pct">{{fp_after_pct}}</span>% in October and November 2026. In the US, the star mix of new ratings barely moved.</p>
 
   <div class="stars-pair" role="group" aria-label="Star mix of new US ratings before and after the change">
     <figure>
@@ -35,16 +35,25 @@
       <p class="mean">Mean <b data-fact="after_mean">{{after_mean}}</b>, one star <span data-fact="after_one">{{after_one}}</span>%</p>
     </figure>
   </div>
-  <p class="note">Difference in mean <span data-fact="diff">{{diff}}</span> stars, 95% interval {{diff_ci}}. Counts are exact per-star totals from archived US App Store pages, so each bar is the set of ratings added in that window.</p>
+  <p class="note">Each bar is the net change in the per-star counts on archived US App Store pages. Apple removes some ratings, so a window can undercount slightly. Means of new ratings in windows of about two weeks ranged from <span data-fact="pre_range">{{pre_range}}</span> before the change and from <span data-fact="post_range">{{post_range}}</span> after it, so the after period sits inside normal variation. Ending the before window on 2 August gives <span data-fact="before_aug_mean">{{before_aug_mean}}</span>. The before window skips 2 to 14 August, when Apple removed about 1,500 US ratings, most of them five-star. The two weeks from 17 September to 1 October belong to neither window.</p>
+  <details class="table"><summary>Show the two-week windows</summary><div class="scroll-x">{{table_weeks}}</div></details>
   <p class="byline">By <a href="https://www.linkedin.com/in/julius-petersen-is">Julius Petersen</a>, MSc student at Nova SBE, Lisbon. Not affiliated with or endorsed by Bending Spoons or Remini. <a href="https://github.com/JuliusPetersen/remini-paywall-check">Code and data on GitHub</a>.</p>
 </header>
 
 <main class="wrap">
 <section class="prose-wide" aria-labelledby="s-what">
   <div class="prose">
-    <h2 id="s-what">What changed, and when</h2>
-    <p>Until the summer, Remini's free path ran on ads. You watched one or more ads and got an enhanced photo. From mid-September, reviewers in country after country say the free option is gone, the subscription screen cannot be closed, or the app asks them to pay before the first edit. Other reviews from the same weeks still describe watching ads, so the switch looks staged or tested rather than global.</p>
-    <p>I read the <span data-fact="n_reviews">{{n_reviews}}</span> most recent reviews Apple publishes for Remini across <span data-fact="n_storefronts">{{n_storefronts}}</span> storefronts and coded the <span data-fact="n_coded">{{n_coded}}</span> one to three star reviews since July 2025 by their main complaint. Apple's feed holds the 500 newest reviews per country, so the chart uses only the <span data-fact="panel_storefronts">{{panel_storefronts}}</span> storefronts whose window reaches back to July 2025. Most of the ten busiest ones, the US among them, show the same jump in their shorter windows.</p>
+    <h2 id="s-what">Reviewers say the free ad path closed from September</h2>
+    <p>Until the summer, Remini's free path ran on ads. You watched one or more ads and got an enhanced photo. From September, reviewers in country after country say the free option is gone, the subscription screen cannot be closed, or the app asks them to pay before the first edit. Other reviews from the same weeks still describe watching ads, so the switch looks staged or tested rather than global.</p>
+    <p>In their words, translated and shortened:</p>
+    <ul class="voices">
+      <li>The payment window pops up as soon as I open the app and has no X, however often I reinstall it. <span class="note">Spain, 19 Nov 2026</span></li>
+      <li>Three free photos on day one. The next day a subscription screen with no close button. <span class="note">United Kingdom, 1 Nov 2026</span></li>
+      <li>I used it for a long time and put up with the ads. Now you can't use it without a plan. <span class="note">Canada, 28 Sep 2026</span></li>
+      <li>Five years of use, and now a paywall with no option to skip or continue without paying. <span class="note">United States, 20 Nov 2026</span></li>
+    </ul>
+    <p>I collected the <span data-fact="n_reviews">{{n_reviews}}</span> most recent reviews Apple publishes for Remini across <span data-fact="n_storefronts">{{n_storefronts}}</span> storefronts. A model coded the <span data-fact="n_coded">{{n_coded}}</span> one to three star reviews since July 2025 by their main complaint. Apple's feed holds the 500 newest reviews per country, so the chart uses only the <span data-fact="panel_storefronts">{{panel_storefronts}}</span> storefronts whose window reaches back to July 2025. Most of the ten busiest ones, the US among them, show the same jump in their shorter windows.</p>
+    <p>The summer of 2026 was unusually low for forced payment because image-quality complaints took over, up to <span data-fact="quality_june">{{quality_june}}</span>% of critical reviews in June. So the fair comparison for October and November is July 2025 to April 2026, not the summer.</p>
   </div>
   <div class="chart" id="chart-mix">
     <ul class="legend" aria-hidden="true">
@@ -57,27 +66,35 @@
   <details class="table"><summary>Show the numbers as a table</summary><div class="scroll-x">{{table_mix}}</div></details>
 
   <div class="prose">
-    <h3>Where it shows most</h3>
-    <p>The jump is strongest where the free path seems to have closed first. In the US, forced payment went from <span data-fact="us_before">{{us_before}}</span> critical reviews in June to August to <span data-fact="us_after">{{us_after}}</span> in October and November. India and Mexico barely moved, which fits a staged rollout.</p>
+    <h3>Brazil and the US lead in forced-payment reviews</h3>
+    <p>The US feed reaches back only to {{us_window_start}}, so its comparison uses the summer. In the US, forced payment went from <span data-fact="us_before">{{us_before}}</span> critical reviews in June to August to <span data-fact="us_after">{{us_after}}</span> in October and November. India rose less, from <span data-fact="in_before">{{in_before}}</span> to <span data-fact="in_after">{{in_after}}</span>, which fits a staged rollout.</p>
   </div>
   <div class="scroll-x">{{table_countries}}</div>
-  <p class="note">Storefronts with at least three forced-payment reviews since 1 October 2026. A dash means the storefront's 500-review window does not reach back to June.</p>
+  <p class="note">Storefronts with at least three forced-payment reviews since 1 October 2026. Busy storefronts reach back only a few months, so their June to August column covers only part of that period. A dash means no review from June to August is in the feed.</p>
 </section>
 
 <section aria-labelledby="s-stars">
   <div class="prose">
-    <h2 id="s-stars">Why the stars stayed put</h2>
-    <p>Written reviews are a small and angry sample. In October and November, <span data-fact="us_written_one">{{us_written_one}}</span>% of written US reviews gave one star. Among all new US ratings it was <span data-fact="after_one_b">{{after_one}}</span>%. Most ratings come without text. Many likely come from Apple's in-app rating prompt, which an app shows at moments it picks. I can't see when Remini shows it, so this is a likely reason, not a finding.</p>
-    <p>For Remini this cuts both ways. The store page, which drives organic installs, has so far been shielded from the anger. But the rating is also a poor alarm. A test that watches only the star rating would call the paywall harmless whatever it does to users who leave without rating.</p>
-    <p>Only <span data-fact="ai_alt">{{ai_alt}}</span> of the {{n_coded}} critical reviews name ChatGPT, Gemini or another app as the alternative. Users complain about Remini's model, not about AI competitors.</p>
+    <h2 id="s-stars">Why the stars stayed put, and how few reviews name a rival app</h2>
+    <p>Written reviews are a small sample and lean negative. In October and November, <span data-fact="us_written_one">{{us_written_one}}</span>% of written US reviews gave one star. Among all new US ratings it was <span data-fact="after_one_b">{{after_one}}</span>%. Most ratings come without text. Many likely come from Apple's in-app rating prompt, which an app shows at moments it picks. I can't see when Remini shows it, so this is a likely reason, not a finding.</p>
+    <p>The rating the store shows, 4.6, is a stock of 361,000 ratings and would barely move even after a bad month. The flow of new ratings is the better signal, and it held. But it is a poor alarm. A test that watches only the star rating would call the paywall harmless whatever it does to users who leave without rating.</p>
+    <p>Only <span data-fact="ai_alt">{{ai_alt}}</span> of the {{n_coded}} critical reviews name ChatGPT, Gemini or another app as the alternative. Reviewers rarely point to a rival app.</p>
+  </div>
+</section>
+
+<section aria-labelledby="s-picsart">
+  <div class="prose">
+    <h2 id="s-picsart">The same pattern at Picsart</h2>
+    <p>Picsart moved paid features behind a new paywall with version 29.9.1 on 4 May 2026. A market-intelligence note found that the 66 written reviews after that version averaged 2.52 stars. On archived US store pages, new Picsart ratings averaged <span data-fact="pic_before_mean">{{pic_before_mean}}</span> in the four weeks before (<span data-fact="pic_before_n">{{pic_before_n}}</span> ratings) and <span data-fact="pic_after_mean">{{pic_after_mean}}</span> in the eight weeks after (<span data-fact="pic_after_n">{{pic_after_n}}</span>).</p>
+    <p>So in two photo apps the star flow is not where a paywall change shows. The Picsart window is short and its volume is low, so this is a second case, not a rule. The same scripts run on any app and storefront with archived store pages.</p>
   </div>
 </section>
 
 <section aria-labelledby="s-pay">
   <div class="prose">
-    <h2 id="s-pay">Does it pay? The evidence and the gap</h2>
-    <p>Most evidence says yes. RevenueCat's 2026 benchmark puts median Day-35 conversion at 10.7% for hard paywalls and 2.1% for freemium apps, and revenue per install by Day 60 at $3.09 against $0.38. In a field experiment with almost 2 million existing users of a Chinese content app, a hard cut-off brought 102% more revenue than a soft landing.</p>
-    <p>Both sources leave out one thing Remini had. That content app had no ads, and RevenueCat's comparison is about conversion to paid. Neither tells you what Remini's free users earned by watching ads. So the question is not whether a hard paywall converts better. It is whether the extra subscription revenue beats the ad revenue the free path used to bring in.</p>
+    <h2 id="s-pay">Benchmarks favour hard paywalls but leave out ad revenue</h2>
+    <p>The two sources I found favour hard paywalls. RevenueCat's 2026 benchmark puts median Day-35 conversion at 10.7% for hard paywalls and 2.1% for freemium apps, and revenue per install by Day 60 at $3.09 against $0.38. In a field experiment with almost 2 million existing users of a Chinese content app, a hard cut-off brought about 102% more revenue than a soft landing.</p>
+    <p>Both sources leave out one thing Remini had. That content app had no ads, and RevenueCat's benchmark compares conversion and purchase revenue without mentioning ads. Neither tells you what Remini's free users earned by watching ads. So the open question is whether the extra subscription revenue beats the ad revenue the free path used to bring in.</p>
     <p>The calculator starts from the RevenueCat medians. Put in your own numbers to see where the free path would win.</p>
   </div>
   <form class="calc" id="calc" novalidate>
@@ -91,61 +108,63 @@
     </div>
     <div class="out" aria-live="polite">
       <p>The free path earns more once a non-paying install brings in more than<span class="big" id="o-be-ad">$2.77</span>in ads over 60 days.</p>
-      <p>Without ad revenue, the paywall still earns more unless it loses more than<span class="big" id="o-be-loss">88%</span>of installs.</p>
+      <p><span id="o-loss-lead">Without ad revenue</span>, the paywall still earns more unless it loses more than<span class="big" id="o-be-loss">88%</span>of installs.</p>
       <p id="o-diff"></p>
       <p class="err" id="o-err"></p>
     </div>
   </form>
   <p class="note">Revenue per 1 install that would have come under the free path. Benchmarks are medians across apps, not Remini's numbers.</p>
+  <div class="prose">
+    <p>At these defaults the free path wins only if a non-paying install earned more than $2.77 from ads in 60 days. I found no public figure for photo apps, so the team's own number decides. If it is well below that, the paywall wins on revenue, and the real risks are the ones further down this page.</p>
+  </div>
 </section>
 
 <section aria-labelledby="s-test">
   <div class="prose">
-    <h2 id="s-test">The test I would run</h2>
+    <h2 id="s-test">A two-layer test with a ship rule</h2>
     <ol class="steps">
-      <li><b>Keep a holdout on the old free path.</b> Randomise new installs, 90% hard paywall and 10% ad-supported free, within each storefront. The main metric is revenue per install at Day 60 with ads and subscriptions together, after refunds. RevenueCat's own advice for hybrid apps is to measure the blend, not each stream.</li>
-      <li><b>Size it for revenue, not conversion.</b> The conversion gap is so large that a few hundred installs per arm detect it. Revenue per install is skewed by a few long subscribers. Assuming its coefficient of variation is near 3, telling apart a 10% difference needs roughly 14,000 installs per arm. At Remini's volume that is days in a large storefront.</li>
-      <li><b>Treat existing free users as their own test.</b> They are the five-year users writing the angriest reviews. The field experiment above favoured a hard cut-off for existing users of an ad-free app. With ad revenue in the mix, a soft landing deserves an arm, for example one free enhancement a day for 30 days.</li>
-      <li><b>Use guardrails that can see damage.</b> Refund requests and billing complaints, uninstalls in the first week, and product page conversion per storefront in App Store Connect. The star rating stays on the list, but this page shows it can stay flat while reviews turn.</li>
+      <li><b>Revenue, randomised by install.</b> Within each storefront, send 90% of new installs to the hard paywall and 10% to the ad-supported free path. The main metric is revenue per install at Day 60 with ads and subscriptions together, after refunds. RevenueCat's advice for hybrid apps is to measure the blend, not each stream.</li>
+      <li><b>Store effects, randomised by storefront.</b> Ratings, reviews and the product page are shared by both arms within a storefront, so the install split cannot see them. Keep 10 to 20 storefronts, matched on size and price, fully on the free path for eight weeks, or stagger the rollout. Compare the mix of new ratings, review complaints and product page conversion in App Store Connect.</li>
+      <li><b>Existing free users as their own arm.</b> They lost a path they already used. The field experiment above favoured a hard cut-off for existing users of an ad-free app. With ad revenue in the mix, a soft landing deserves an arm, for example one free enhancement a day for 30 days.</li>
+      <li><b>Size.</b> The conversion gap is so large that a few hundred installs per arm detect it. Revenue per install is mostly zeros with a few long subscribers, so its coefficient of variation is likely between 3 and 10. Telling apart a 10% difference at 5% significance and 80% power then needs about 14,000 to 160,000 installs per arm. I have no install numbers, so I can't say how long that takes.</li>
+      <li><b>Ship rule, with my proposed thresholds.</b> Ship the hard paywall in a storefront when its Day-60 revenue per install beats the holdout at 95% confidence, refunds rise by less than one percentage point, and product page conversion falls by less than 5% against the matched storefronts.</li>
     </ol>
   </div>
 </section>
 
 <section aria-labelledby="s-fix">
   <div class="prose">
-    <h2 id="s-fix">Three smaller things I found on the way</h2>
+    <h2 id="s-fix">A wrong help line and a screen users cannot close</h2>
     <ul>
-      <li>Remini's help article on free use still says users can "revert to the free version" after a trial. For users who now meet a hard paywall, that line is wrong and invites refund disputes.</li>
-      <li><span data-fact="close_n">{{close_n}}</span> of the <span data-fact="fp_since_sep">{{fp_since_sep}}</span> forced-payment reviews since 15 September mention a screen they cannot close or skip. If the close button is hidden or delayed in some arms, that is the first thing I would check, because users who feel trapped write reviews and ask for refunds.</li>
-      <li>Billing complaints rose too, from <span data-fact="billing_before">{{billing_before}}</span>% to <span data-fact="billing_after">{{billing_after}}</span>% of critical reviews in the same storefronts. Unexpected charges after a trial lead to refunds, and refunds eat into the gain the calculator shows.</li>
+      <li>Remini's help article on free use still says users can "revert to the free version" after a trial. For users who now meet a hard paywall, that line may be wrong and could lead to refund disputes.</li>
+      <li><span data-fact="close_n">{{close_n}}</span> of the <span data-fact="fp_since_sep">{{fp_since_sep}}</span> forced-payment reviews since 15 September say the subscription screen has no close button or cannot be skipped. All {{close_hits}} keyword hits were read one by one and {{close_n}} hold. If the close button is hidden or delayed in some arms, that is the first thing I would check, because trapped users may write reviews and ask for refunds.</li>
     </ul>
   </div>
 </section>
 
 <section aria-labelledby="s-method">
   <div class="prose">
-    <h2 id="s-method">How I did it, and what is not validated yet</h2>
-    <p>Reviews come from Apple's public RSS feed, the 500 newest per storefront, fetched on {{as_of}}. A first model coded each review against a written codebook. A second, stronger model coded a random sample of 300 on its own. They agreed on <span data-fact="agree">{{agree}}</span>% of reviews (Cohen's kappa <span data-fact="kappa">{{kappa}}</span>). On forced payment they agreed on {{val_fp_tp}} reviews and split on {{val_fp_split}}. Review text stays out of the public repository.</p>
+    <h2 id="s-method">How I collected the data, and what is not validated yet</h2>
+    <p>Reviews come from Apple's public RSS feed, the 500 newest per storefront, fetched on {{as_of}}. A first model, Claude Haiku, coded each review against a written codebook. A second, larger model, Claude Sonnet, coded a random sample of 300 on its own. They agreed on <span data-fact="agree">{{agree}}</span>% of reviews (Cohen's kappa <span data-fact="kappa">{{kappa}}</span>). On forced payment, the label that matters most here, they agreed on {{val_fp_tp}} reviews and split on {{val_fp_split}}. Each model put about the same number of reviews in that group, so the shares hold even where single labels differ. Review text stays out of the public repository.</p>
     <p>Star counts come from {{n_snapshots}} archived copies of the US App Store page. Since spring 2026 the page carries exact counts per star, so the difference between two copies is the set of ratings added in between. Apple removed about 1,500 US ratings between 2 and 14 August 2026, so I skip that window.</p>
     <p>Not validated yet:</p>
     <ul>
       <li>Who sees the paywall. I infer the timing from reviews, not from Remini's configuration. Some users may still be on the ad path.</li>
-      <li>Ad revenue per free user. No public source has it, which is why the calculator asks for it.</li>
+      <li>Ad revenue per free user. No public source I found has it, which is why the calculator asks for it.</li>
       <li>Android. Google Play has no public review feed I could use within its terms.</li>
-      <li>New US ratings per day fell from about {{per_day_before}} to {{per_day_after}}, but the count was already falling since April, so I don't read it as an effect of the paywall.</li>
-      <li>I have not spoken to Remini users or to the team. The next step would be five short talks with users who left after the change, recruited from the review threads.</li>
+      <li>New US ratings per day fell from about {{per_day_before}} to {{per_day_after}}, but the count had been falling for two years, from about 210 a day in 2024 to about 170 a day from September 2025 to April 2026, so I don't read it as an effect of the paywall.</li>
+      <li>I have not spoken to Remini users or to the team. The next step would be five short talks with former free users.</li>
     </ul>
-    <h3>What exists already</h3>
+    <h3>Existing tools cover review alerts, not Remini's paywall</h3>
     <p>Review monitors and classifiers are common (AppFollow-style alerts, Apify scrapers, open-source LLM labellers). Appfigures and AppTweak track per-star counts for paying customers. RevenueCat's post on blended ARPU has a calculator for how many subscribers offset lost ad revenue, the same idea as the break-even above. A May 2026 note on Picsart reads the reviews of one app version after a paywall change. I found no public analysis of Remini's change, no per-country timeline, and nothing that sets the star flow against the ad revenue the published paywall evidence leaves out. Full search log in the repository.</p>
     <h3>Sources</h3>
     <ul class="note">
-      <li>Bending Spoons, Q3 2026 results (19 Nov 2026) and Q2 2026 results (13 Aug 2026): organic growth 3%, partly offset by a decline in Remini revenue.</li>
+      <li>Bending Spoons, Q3 2026 results (19 Nov 2026) and Q2 2026 results (13 Aug 2026): organic revenue growth of 3% in both, partly offset by a decline in Remini revenue (Q2 names Remini and Splice).</li>
       <li>Apple App Store, Remini listing (US), version history and in-app purchases, accessed {{as_of}}. Apple RSS customer reviews feed.</li>
       <li>Internet Archive copies of the US listing, January 2024 to November 2026.</li>
       <li>Remini Help Center, "Can I use the Remini app without paying or start a free trial?", accessed {{as_of}}.</li>
-      <li>RevenueCat, State of Subscription Apps 2026, growth benchmarks.</li>
+      <li>RevenueCat, State of Subscription Apps 2026, growth benchmarks, and the blended ARPU post on hybrid monetization.</li>
       <li>Cao, Chintagunta and Li, "From Free to Paid: Monetizing a Non-advertising-based App", Journal of Marketing Research, 2022, summarised by Chicago Booth Review.</li>
-      <li>Apple App Review Guidelines, updated 16 October 2026.</li>
     </ul>
     <p class="note">Full list with links and the exact claims used: <a href="https://github.com/JuliusPetersen/remini-paywall-check/blob/main/sources.md">sources.md</a>.</p>
   </div>

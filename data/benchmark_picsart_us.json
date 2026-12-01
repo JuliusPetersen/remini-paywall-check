@@ -1,0 +1,19 @@
+{
+ "app": "Picsart AI Photo Editor, Video (id587366035), US",
+ "change": "version 29.9.1, released 4 May 2026",
+ "before": {
+  "from": "20260409",
+  "to": "20260505",
+  "n": 860,
+  "mean": 4.213,
+  "one": 0.157
+ },
+ "after": {
+  "from": "20260511",
+  "to": "20260706",
+  "n": 2315,
+  "mean": 4.192,
+  "one": 0.1348
+ },
+ "note": "Exact per-star counts start in the archived copies on 9 Apr 2026, so the before window is short."
+}

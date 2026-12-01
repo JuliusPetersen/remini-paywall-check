@@ -25,7 +25,7 @@ async function charts() {
       { name: "Ads", color: css("--series-2"), values: d.series.ads },
       { name: "Image quality", color: css("--series-3"), values: d.series.quality },
     ],
-  }).setAttribute("aria-label", "Line chart of the share of critical reviews by main complaint per month. Forced payment stays under 12% until August 2026 and rises to about 23% in October and November.");
+  }).setAttribute("aria-label", "Line chart of the share of critical reviews by main complaint per month. Forced payment stays between about 1% and 12% until August 2026 and rises to about 23% in October and November.");
 }
 
 function calculator() {
@@ -46,6 +46,7 @@ function calculator() {
       err.textContent = "";
       document.getElementById("o-be-ad").textContent = r.breakEvenAd > 0 ? money(r.breakEvenAd) : "$0.00 (the free path already wins)";
       document.getElementById("o-be-loss").textContent = Math.round(r.breakEvenInstallLoss * 100) + "%";
+      document.getElementById("o-loss-lead").textContent = input.adRevPerFreeInstall > 0 ? "With this ad revenue" : "Without ad revenue";
       document.getElementById("o-diff").textContent =
         `With these numbers the paywall earns ${money(r.hard)} per install and the free path ${money(r.free)}, ` +
         (r.diff >= 0 ? `${money(r.diff)} more for the paywall.` : `${money(-r.diff)} more for the free path.`);

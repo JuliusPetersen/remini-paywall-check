@@ -24,15 +24,17 @@ countries = []
 for cc, k in late.most_common():
     if k < 3: break
     b = counts(cc, "2026-06-01", "2026-09-01"); a = counts(cc, "2026-10-01", "2026-12-01")
-    countries.append({"cc": cc, "name": NAMES.get(cc, cc.upper()),
-                      "before": f"{b[0]} of {b[1]}" if first[cc] <= "2026-06-01" and b[1] else "–",
+    countries.append({"cc": cc, "name": NAMES.get(cc, cc.upper()), "window_start": first[cc],
+                      "before": f"{b[0]} of {b[1]}" if b[1] else "–",
                       "after": f"{a[0]} of {a[1]}"})
 us_b, us_a = counts("us", "2026-06-01", "2026-09-01"), counts("us", "2026-10-01", "2026-12-01")
+in_b, in_a = counts("in", "2026-06-01", "2026-09-01"), counts("in", "2026-10-01", "2026-12-01")
 us_written = [r for r in R.values() if r["cc"] == "us" and r["date"] >= "2026-10-01"]
 CLOSE = re.compile(r"close|clos|skip|\bx\b|cerrar|fechar|sair|chiud|uscire|fermer|kapat|閉じ|닫|关闭|tutup|đóng|ปิด|закры|exit", re.I)
 fp_sep = [R[i] for i, c in C.items() if i in R and c["main"] == "forced_pay" and R[i]["date"] >= "2026-09-15"]
 out = {"countries": countries,
        "us_before": f"{us_b[0]} of {us_b[1]}", "us_after": f"{us_a[0]} of {us_a[1]}",
+       "in_before": f"{in_b[0]} of {in_b[1]}", "in_after": f"{in_a[0]} of {in_a[1]}", "us_window_start": first["us"],
        "us_written_one": round(100 * sum(r["stars"] == 1 for r in us_written) / len(us_written)),
        "close_n": sum(bool(CLOSE.search(r["title"] + " " + r["text"])) for r in fp_sep), "fp_since_sep": len(fp_sep),
        "n_snapshots": len(json.load(open("data/star_counts_us.json")))}

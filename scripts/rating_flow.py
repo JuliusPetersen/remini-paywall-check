@@ -2,7 +2,7 @@
 New page format: exact per-star counts. Old format: exact total, per-star shares rounded to whole percent.
 Writes data/star_counts_<cc>.json and prints the mix of ratings added between snapshots."""
 import glob, gzip, json, os, re, sys
-CC = sys.argv[1] if len(sys.argv) > 1 else "us"
+CC = sys.argv[1] if len(sys.argv) > 1 else "us"  # or a folder name under .cache/wb, e.g. id587366035_us
 NEW = re.compile(r'"ratingAverage":([\d.]+),"totalNumberOfRatings":(\d+),"context":"productPage","ratingCounts":\[([\d,]+)\]')
 OLD_TOTAL = re.compile(r'"aggregateRating":\{"@type":"AggregateRating","ratingValue":([\d.]+),"reviewCount":(\d+)\}')
 OLD_BARS = re.compile(r'star-bar-graph__bar__foreground-bar" style="width: ?([\d.]+)%')

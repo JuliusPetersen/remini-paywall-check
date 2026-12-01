@@ -13,9 +13,10 @@ def summary(d):
 # Apple removed about 1,500 ratings between 2 and 14 August 2026 (total fell), so "before" joins two clean spans.
 before = [a + b for a, b in zip(window("20260410", "20260802"), window("20260814", "20260917"))]
 after = window("20261001", "20261130")
+before_to_aug = window("20260410", "20260802")  # robustness: end the before window well ahead of September
 B, A = summary(before), summary(after)
 diff = A["mean"] - B["mean"]; se = math.hypot(A["se"], B["se"])
-out = {"before": dict(B, span="10 Apr to 2 Aug and 14 Aug to 17 Sep 2026", days=114 + 34),
+out = {"before_to_aug": summary(before_to_aug), "before": dict(B, span="10 Apr to 2 Aug and 14 Aug to 17 Sep 2026", days=114 + 34),
        "after": dict(A, span="1 Oct to 30 Nov 2026", days=60),
        "mean_diff": round(diff, 3), "mean_diff_ci95": [round(diff - 1.96 * se, 3), round(diff + 1.96 * se, 3)],
        "per_day_before": round(B["n"] / (114 + 34), 1), "per_day_after": round(A["n"] / 60, 1),

@@ -29,7 +29,11 @@ function hideTip() { if (tip) tip.style.opacity = 0; }
 
 // Line chart of shares (0..1). series: [{name, color, values: [..]}], labels: x labels.
 export function lineChart(host, { labels, series, yMax = 1, yTicks = [0, 0.25, 0.5], fmt = (v) => Math.round(v * 100) + "%", marks = [] }) {
-  const W = 900, H = 300, m = { t: 16, r: 120, b: 34, l: 44 };
+  // draw at the real width so 12px text stays 12px on phones
+  const W = Math.max(320, Math.min(900, Math.round(host.clientWidth - 36) || 900));
+  const small = W < 600;
+  const H = small ? 270 : 310, m = { t: 26, r: small ? 104 : 120, b: 34, l: 40 };
+  const every = small ? 4 : 2;
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
   const x = (i) => m.l + (i * (W - m.l - m.r)) / (labels.length - 1);
   const y = (v) => H - m.b - (v / yMax) * (H - m.t - m.b);
@@ -38,11 +42,12 @@ export function lineChart(host, { labels, series, yMax = 1, yTicks = [0, 0.25, 0
     el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t);
   }
   labels.forEach((lab, i) => {
-    if (i % 2 === 0 || i === labels.length - 1) el("text", { x: x(i), y: H - 12, "text-anchor": "middle" }, svg).textContent = lab;
+    const last = labels.length - 1;
+    if ((i % every === 0 && last - i >= every) || i === last) el("text", { x: x(i), y: H - 12, "text-anchor": "middle" }, svg).textContent = lab;
   });
   for (const mk of marks) {
     el("line", { x1: x(mk.i), x2: x(mk.i), y1: m.t, y2: H - m.b, stroke: "currentColor", "stroke-opacity": 0.35, "stroke-dasharray": "3 3" }, svg);
-    el("text", { x: x(mk.i) + 6, y: m.t + 10, class: "lab" }, svg).textContent = mk.label;
+    el("text", { x: x(mk.i), y: m.t - 10, class: "lab", "text-anchor": "middle" }, svg).textContent = mk.label;
   }
   const lastY = [];
   for (const s of series) {
