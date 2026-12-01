@@ -31,3 +31,6 @@ Accessed 1 December 2026 unless noted. Claims are quoted or summarised as used o
 ## Second case (Picsart)
 - Picsart AI Photo Editor, Video, US App Store page (id587366035), version history in the archived copy of 28 Jun 2026: version 29.9.1 released 4 May 2026. Archived copies every third day, March to August 2026, Internet Archive. Exact per-star counts appear from 9 Apr 2026.
 - Picsart v29.9.1 note (mwm.ai, May 2026): the 66 written reviews after the version averaged 2.52 stars, against 4.17 for the previous version.
+
+## Used in the cover letter
+- Bending Spoons Q3 2026 results (19 Nov 2026), Vimeo: "We redesigned the OTT checkout flow, delivering an 11% increase in conversion to subscriptions in early testing."

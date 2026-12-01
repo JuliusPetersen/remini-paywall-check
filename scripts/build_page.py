@@ -36,7 +36,8 @@ facts = {
     "n_snapshots": X["n_snapshots"],
 }
 facts.update({"pic_before_mean": f'{P["before"]["mean"]:.2f}', "pic_after_mean": f'{P["after"]["mean"]:.2f}',
-              "pic_before_n": f'{P["before"]["n"]:,}', "pic_after_n": f'{P["after"]["n"]:,}'})
+              "pic_before_n": f'{P["before"]["n"]:,}', "pic_after_n": f'{P["after"]["n"]:,}',
+              "pic_before_apr": f'{P["before_to_apr28"]["mean"]:.2f} on {P["before_to_apr28"]["n"]:,} ratings'})
 facts["quality_june"] = share(["2026-06"], "quality")[2]
 facts["us_window_start"] = datetime.date.fromisoformat(X["us_window_start"]).strftime("%-d %B %Y")
 big = [w for w in T if w["n"] >= 900]

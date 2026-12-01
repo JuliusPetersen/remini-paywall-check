@@ -8,7 +8,7 @@ def win(a, b):
     return {"from": ra["ts"][:8], "to": rb["ts"][:8], "n": n,
             "mean": round(sum(s * x for s, x in zip([5, 4, 3, 2, 1], d)) / n, 3), "one": round(d[4] / n, 4)}
 out = {"app": "Picsart AI Photo Editor, Video (id587366035), US", "change": "version 29.9.1, released 4 May 2026",
-       "before": win("20260301", "20260504"), "after": win("20260511", "20260706"),
+       "before": win("20260301", "20260504"), "before_to_apr28": win("20260301", "20260428"), "after": win("20260511", "20260706"),
        "note": "Exact per-star counts start in the archived copies on 9 Apr 2026, so the before window is short."}
 json.dump(out, open("data/benchmark_picsart_us.json", "w"), indent=1)
 print(json.dumps(out))
